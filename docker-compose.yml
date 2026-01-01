@@ -1,0 +1,17 @@
+services:
+  voice-app:
+    build: .
+    # ESTA ES LA CLAVE: 
+    # Al usar "host", el contenedor comparte la IP y puertos de tu PC.
+    # Así que 'localhost' dentro del contenedor es TU PC.
+    network_mode: "host"
+    privileged: true
+    environment:
+      # Configuración de audio (igual que antes)
+      - PULSE_SERVER=unix:/run/user/1000/pulse/native
+      - PULSE_COOKIE=/run/user/1000/pulse/cookie
+    volumes:
+      # Audio
+      - /run/user/1000:/run/user/1000
+      - ~/.config/pulse/cookie:/root/.config/pulse/cookie
+      - /dev/snd:/dev/snd
